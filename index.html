@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cronograma de revisão, TJ-SP Escrevente</title>
+<meta name="claude:search" content="Cronograma de revisão para o concurso de Escrevente Técnico Judiciário do TJ-SP, de 21/12/2026 a 12/03/2027. Lista cada dia de segunda a sábado com a data, a matéria do dia e uma caixa para marcar o que foi estudado. Visual delicado em tons pastel, com uma cor para cada matéria, parecido com um planner de estudos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF8FD;
+    --surface: #FFFFFF;
+    --line: #EFE8F5;
+    --text: #3B3550;
+    --muted: #8D87A3;
+    --lilac: #A78BDA;
+    --shadow: 0 2px 12px rgba(167, 139, 218, .14);
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17141F;
+      --surface: #211D2D;
+      --line: #322C42;
+      --text: #ECE8F5;
+      --muted: #9C95B3;
+      --shadow: none;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17141F;
+    --surface: #211D2D;
+    --line: #322C42;
+    --text: #ECE8F5;
+    --muted: #9C95B3;
+    --shadow: none;
+    color-scheme: dark;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 44px 20px 72px; }
+
+  header { margin-bottom: 8px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; font-weight: 600; }
+
+  .progress { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px 20px; box-shadow: var(--shadow); }
+  .progress-text { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+  .progress-text strong { color: var(--text); font-weight: 800; font-size: 16px; }
+  .bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .35s ease;
+    background: linear-gradient(90deg, #F4A7C0, #F7B98F, #F2D56E, #8FD6B0, #8EC5EE, #B5A0E6); background-size: 640px 100%; }
+
+  .week { margin-top: 30px; }
+  .week-head { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 10px; }
+  .week-head h2 { font-size: 16px; font-weight: 800; margin: 0; }
+  .week-head .range { color: var(--muted); font-weight: 600; font-size: 14px; margin-left: 8px; }
+  .week-head .count { font-size: 12.5px; font-weight: 800; color: var(--lilac); background: color-mix(in srgb, var(--lilac) 15%, var(--surface)); border-radius: 99px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
+
+  .list { display: grid; gap: 8px; }
+  .row { --c: #A78BDA; position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent; transition: opacity .2s ease, box-shadow .2s ease; }
+  .row.today { box-shadow: 0 0 0 2px var(--c), var(--shadow); }
+
+  .badge { flex: none; width: 82px; padding: 7px 0 6px; border-radius: 13px; text-align: center; line-height: 1.2;
+    background: color-mix(in srgb, var(--c) 20%, var(--surface));
+    color: color-mix(in srgb, var(--c) 55%, var(--text)); }
+  .badge .dow { display: block; font-size: 12.5px; font-weight: 700; }
+  .badge .date { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  .what { flex: 1; min-width: 0; }
+  .what .subject { display: block; font-size: 16.5px; font-weight: 700; transition: color .2s ease; }
+  .what .note { display: block; font-size: 12.5px; font-weight: 600; color: color-mix(in srgb, var(--c) 60%, var(--muted)); }
+
+  .row.done { opacity: .62; }
+  .row.done .subject { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 55%, transparent); }
+
+  .row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .box { flex: none; width: 28px; height: 28px; border-radius: 99px; border: 2px solid color-mix(in srgb, var(--c) 60%, var(--surface)); background: var(--surface); display: grid; place-items: center; transition: background .15s ease, border-color .15s ease; }
+  .box svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.6); transition: opacity .15s ease, transform .15s ease; }
+  .row input:checked + .box { background: var(--c); border-color: var(--c); }
+  .row input:checked + .box svg { opacity: 1; transform: scale(1); }
+  .row input:focus-visible + .box { outline: 2px solid var(--c); outline-offset: 3px; }
+
+  footer { margin-top: 40px; display: flex; justify-content: center; }
+  .reset { font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 8px 18px; cursor: pointer; }
+  .reset:hover { color: var(--text); }
+  .reset:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+  .reset.confirm { color: #fff; background: var(--lilac); border-color: var(--lilac); }
+
+  @media (max-width: 420px) {
+    main { padding: 30px 14px 56px; }
+    h1 { font-size: 26px; }
+    .row { gap: 12px; padding: 9px 12px 9px 9px; }
+    .badge { width: 74px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Cronograma de revisão</h1>
+    <p class="sub">TJ-SP, Escrevente Técnico Judiciário</p>
+    <p class="sub">21/12/2026 a 12/03/2027, de segunda a sábado</p>
+    <div class="progress">
+      <div class="progress-text">
+        <span><strong id="doneCount">0</strong> de <span id="totalCount">0</span> dias estudados</span>
+        <span id="pct">0%</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Progresso da revisão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><span id="barFill"></span></div>
+    </div>
+  </header>
+
+  <div id="weeks"></div>
+
+  <footer>
+    <button class="reset" id="reset" type="button">Limpar marcações</button>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var SUBJECTS = [
+    { n: "Língua Portuguesa", c: "#EE86A6" },
+    { n: "Direito Penal", c: "#F0975F" },
+    { n: "Matemática", c: "#DDB02A" },
+    { n: "Direito Processual Civil", c: "#52B88A" },
+    { n: "Informática", c: "#5BA4DE" },
+    { n: "Direito Constitucional", c: "#9A82DB" },
+    { n: "Raciocínio Lógico", c: "#3FB1AA" },
+    { n: "Direito Administrativo", c: "#CB7CC6" },
+    { n: "Atualidades", c: "#8DB43A" },
+    { n: "Direito Processual Penal", c: "#E7807A" },
+    { n: "Legislação Interna", c: "#7389DB" }
+  ];
+  var HOLIDAYS = {
+    "2026-12-25": "Natal",
+    "2027-01-01": "Ano-Novo",
+    "2027-02-08": "Carnaval",
+    "2027-02-09": "Carnaval"
+  };
+  var WD = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  var KEY = "cronograma-tjsp-revisao-v1";
+
+  var done = {};
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) done = parsed;
+    }
+  } catch (e) { done = {}; }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function br(d) { return pad(d.getDate()) + "/" + pad(d.getMonth() + 1); }
+
+  var start = new Date(2026, 11, 21);
+  var end = new Date(2027, 2, 12);
+  var days = [];
+  var n = 0;
+  for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    if (d.getDay() === 0) continue;
+    days.push({ date: new Date(d), key: iso(d), subject: SUBJECTS[n % SUBJECTS.length] });
+    n++;
+  }
+
+  var weeks = [];
+  days.forEach(function (day) {
+    if (!weeks.length || day.date.getDay() === 1) weeks.push([]);
+    weeks[weeks.length - 1].push(day);
+  });
+
+  var todayKey = iso(new Date());
+  var weeksEl = document.getElementById("weeks");
+  var rowEls = {};
+  var weekCountEls = [];
+
+  var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+
+  weeks.forEach(function (wk, i) {
+    var section = document.createElement("section");
+    section.className = "week";
+
+    var head = document.createElement("div");
+    head.className = "week-head";
+    var h2 = document.createElement("h2");
+    h2.innerHTML = "Semana " + (i + 1) + '<span class="range">' + br(wk[0].date) + " a " + br(wk[wk.length - 1].date) + "</span>";
+    var cnt = document.createElement("span");
+    cnt.className = "count";
+    head.appendChild(h2);
+    head.appendChild(cnt);
+    weekCountEls.push(cnt);
+
+    var list = document.createElement("div");
+    list.className = "list";
+
+    wk.forEach(function (day) {
+      var label = document.createElement("label");
+      label.className = "row" + (day.key === todayKey ? " today" : "");
+      label.style.setProperty("--c", day.subject.c);
+
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.innerHTML = '<span class="dow">' + WD[day.date.getDay()] + '</span><span class="date">' + br(day.date) + "</span>";
+
+      var what = document.createElement("span");
+      what.className = "what";
+      var note = HOLIDAYS[day.key] ? HOLIDAYS[day.key] : (day.key === todayKey ? "Hoje" : "");
+      what.innerHTML = '<span class="subject">' + day.subject.n + "</span>" + (note ? '<span class="note">' + note + "</span>" : "");
+
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = !!done[day.key];
+      input.setAttribute("aria-label", WD[day.date.getDay()] + " " + br(day.date) + ", " + day.subject.n + ": marcar como estudado");
+
+      var box = document.createElement("span");
+      box.className = "box";
+      box.innerHTML = CHECK;
+
+      input.addEventListener("change", function () {
+        if (input.checked) done[day.key] = true; else delete done[day.key];
+        save();
+        refresh();
+      });
+
+      label.appendChild(badge);
+      label.appendChild(what);
+      label.appendChild(input);
+      label.appendChild(box);
+      list.appendChild(label);
+      rowEls[day.key] = { row: label, input: input };
+    });
+
+    section.appendChild(head);
+    section.appendChild(list);
+    weeksEl.appendChild(section);
+  });
+
+  function refresh() {
+    var total = days.length, count = 0;
+    days.forEach(function (day) {
+      var r = rowEls[day.key];
+      var on = !!done[day.key];
+      r.input.checked = on;
+      r.row.classList.toggle("done", on);
+      if (on) count++;
+    });
+    weeks.forEach(function (wk, i) {
+      var c = 0;
+      wk.forEach(function (day) { if (done[day.key]) c++; });
+      weekCountEls[i].textContent = c + "/" + wk.length;
+    });
+    var pct = total ? Math.round((count / total) * 100) : 0;
+    document.getElementById("doneCount").textContent = count;
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("pct").textContent = pct + "%";
+    document.getElementById("barFill").style.width = pct + "%";
+    document.getElementById("bar").setAttribute("aria-valuenow", pct);
+  }
+
+  var resetBtn = document.getElementById("reset");
+  var resetTimer = null;
+  resetBtn.addEventListener("click", function () {
+    if (!resetBtn.classList.contains("confirm")) {
+      resetBtn.classList.add("confirm");
+      resetBtn.textContent = "Confirmar limpeza";
+      resetTimer = setTimeout(cancelReset, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    done = {};
+    save();
+    refresh();
+    cancelReset();
+  });
+  function cancelReset() {
+    resetBtn.classList.remove("confirm");
+    resetBtn.textContent = "Limpar marcações";
+  }
+
+  refresh();
+
+  var t = rowEls[todayKey];
+  if (t) {
+    setTimeout(function () { t.row.scrollIntoView({ block: "center" }); }, 50);
+  }
+})();
+</script>
+</body>
+</html>
